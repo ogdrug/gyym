@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Omar Coach">
+<meta name="theme-color" content="#101827">
+<title>Omar Coach V6</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#64748b;--line:#e3e8ef;--dark:#101827;--blue:#2563eb;--cyan:#0ea5e9;--green:#16a34a;--amber:#f59e0b;--red:#dc2626;--shadow:0 8px 24px rgba(15,23,42,.07)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.45}
+button,input,textarea{font:inherit} a{color:inherit;text-decoration:none} .app{width:min(780px,100%);margin:auto;padding:0 12px 96px}
+.header{position:sticky;top:0;z-index:30;background:rgba(244,247,251,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.headin{width:min(780px,100%);margin:auto;padding:9px 12px} .brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.brand h1{font-size:17px;margin:0} .brand small{display:block;color:var(--muted);font-size:10px} .app-badge{background:var(--dark);color:#fff;border-radius:11px;padding:7px 9px;font-size:10px;font-weight:900}
+.tabs{display:flex;gap:6px;overflow:auto;scrollbar-width:none} .tabs::-webkit-scrollbar{display:none}
+.tab{min-width:82px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:7px 8px;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}
+.tab b{font-size:11px} .tab span{font-size:9px;color:var(--muted);direction:ltr} .tab.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-color:transparent} .tab.active span{color:#dbeafe}
+.hero{background:linear-gradient(135deg,#101827,#1d4ed8);color:#fff;border-radius:18px;padding:14px;margin:11px 0;box-shadow:var(--shadow)}
+.hero h2{font-size:18px;margin:0 0 4px} .hero p{margin:0;color:#dbeafe;font-size:11.5px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px} .hero-actions button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:8px;font-size:11px;font-weight:800}
+.hero-actions button.active{background:#fff;color:#1d4ed8}
+.readiness{background:#fff;border:1px solid var(--line);border-radius:17px;padding:11px;margin:10px 0;box-shadow:var(--shadow)}
+.readiness h3{font-size:13px;margin:0 0 7px} .readiness-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.readiness label{display:flex;align-items:center;justify-content:center;gap:5px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:7px;font-size:10px;font-weight:700}
+.readiness-result{margin-top:8px;border-radius:11px;padding:8px;background:#ecfdf5;color:#166534;font-size:11px;font-weight:800}
+.coach-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:15px;padding:10px;margin:10px 0;font-size:11px}
+.timer-box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:11px;margin:10px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.timer-display{font-size:24px;font-weight:900;direction:ltr} .timer-buttons{display:flex;gap:5px;flex-wrap:wrap} .timer-buttons button{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:6px 7px;font-size:9.5px;font-weight:800} .timer-buttons .start{background:var(--dark);color:#fff}
+.day-screen{display:none} .day-screen.active{display:block}
+.day-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:11px 0 7px;box-shadow:var(--shadow)}
+.day-card span{font-size:10px;color:var(--blue);font-weight:900} .day-card h2{font-size:19px;margin:1px 0;direction:ltr;text-align:right} .day-card p{margin:0;color:var(--muted);font-size:11px}
+.time{background:#eff6ff;border:1px solid #dbeafe;color:#1d4ed8;border-radius:12px;padding:7px 8px;text-align:center;min-width:92px} .time b{display:block;font-size:11px} .time small{font-size:8px}
+.day-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px} .day-stats div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px;text-align:center} .day-stats b{display:block;font-size:10.5px} .day-stats small{font-size:8.5px;color:var(--muted)}
+.progress{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;font-size:9.5px;color:var(--muted);margin:0 3px 7px} .progress div{height:7px;background:#e5e7eb;border-radius:999px;overflow:hidden} .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:.25s}
+.exercise-list{display:flex;flex-direction:column;gap:7px} .exercise{background:#fff;border:1px solid var(--line);border-radius:15px;padding:8px;box-shadow:0 4px 14px rgba(15,23,42,.04)} .exercise.priority{border-color:#fbbf24;background:linear-gradient(90deg,#fffbeb,#fff)}
+.exercise.hidden-quick{display:none} .row-main{display:grid;grid-template-columns:35px 1fr auto;gap:8px;align-items:center}
+.number{width:35px;height:35px;border-radius:11px;background:#eff6ff;border:1px solid #dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:900} .priority .number{background:#fef3c7;border-color:#fde68a;color:#a16207}
+.names{min-width:0} .names strong{display:block;direction:ltr;text-align:left;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .names small{display:block;color:var(--muted);font-size:10px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px} .tags span{background:#f1f5f9;border-radius:999px;padding:2px 6px;font-size:8.5px;font-weight:800;color:#334155}
+.row-actions{display:flex;align-items:center;gap:5px} .row-actions input{width:17px;height:17px;accent-color:var(--green)} .details-btn{border:0;background:var(--dark);color:#fff;border-radius:9px;padding:5px 7px;font-size:9px;font-weight:800}
+.details{display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px} .exercise.open .details{display:block}
+.coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px} .coach-grid div{background:#f8fafc;border:1px solid #eef2f7;border-radius:11px;padding:7px} .coach-grid b,.alternatives b{font-size:9.5px;color:#0f172a} .coach-grid p,.alternatives p{font-size:9.5px;color:var(--muted);margin:3px 0 0}
+.alternatives{margin-top:7px;background:#f8fafc;border:1px solid #eef2f7;border-radius:11px;padding:7px} .alt-list{display:flex;gap:5px;overflow:auto;padding:6px 0;scrollbar-width:none} .alt-chip,.restore{border:1px solid #dbeafe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 7px;font-size:8.5px;font-weight:800;white-space:nowrap} .restore{background:#fff;color:#475569;border-color:var(--line)}
+.logging{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin-top:7px} .logging input{min-width:0;width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px;font-size:9.5px} .video-link{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-radius:9px;padding:6px 8px;font-size:9px;font-weight:800;text-align:center}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px} .section-title h2{font-size:15px;margin:0} .section-title button{border:0;background:#e2e8f0;border-radius:10px;padding:7px 9px;font-size:10px;font-weight:800}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px} .info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px;box-shadow:var(--shadow)} .info-card h3{font-size:13px;margin:0 0 6px} .info-card ul{margin:0;padding-right:17px;font-size:10.5px;color:#475569} .info-card li{margin:4px 0}
+.bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(750px,94%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow);z-index:40} .bottom a{text-align:center;background:#f8fafc;border-radius:11px;padding:7px 3px;font-size:10.5px;font-weight:800}
+@media(max-width:560px){.coach-grid,.info-grid{grid-template-columns:1fr} .logging{grid-template-columns:1fr 1fr} .video-link{grid-column:1/-1} .readiness-options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header"><div class="headin"><div class="brand"><div><h1>Omar Coach V6</h1><small>بدائل التمارين + نصائح + وضع سريع</small></div><div class="app-badge">85 KG</div></div><nav class="tabs"><button class="tab" data-day="d1"><b>السبت</b><span>Push A</span></button><button class="tab" data-day="d2"><b>الأحد</b><span>Pull A</span></button><button class="tab" data-day="d3"><b>الإثنين</b><span>Legs A</span></button><button class="tab" data-day="d4"><b>الأربعاء</b><span>Push B</span></button><button class="tab" data-day="d5"><b>الخميس</b><span>Pull B</span></button><button class="tab" data-day="d6"><b>الجمعة</b><span>Legs B</span></button></nav></div></header>
+
+<main class="app">
+<section class="hero" id="home">
+  <h2>مدربك داخل الموقع</h2>
+  <p>افتح تفاصيل أي تمرين عشان تعرف البدائل المكافئة، الغلط الشائع، والتكنيك. اختيار البديل بيتحفظ على نفس الجهاز.</p>
+  <div class="hero-actions">
+    <button id="fullMode" class="active">التمرين الكامل</button>
+    <button id="quickMode">وضع 35 دقيقة</button>
+  </div>
+</section>
+
+<section class="readiness">
+  <h3>جاهزيتك النهارده</h3>
+  <div class="readiness-options">
+    <label><input type="checkbox" data-ready> نمت أقل من 6 ساعات</label>
+    <label><input type="checkbox" data-ready> طاقتي منخفضة جدًا</label>
+    <label><input type="checkbox" data-ready> عندي ألم مفصلي</label>
+  </div>
+  <div class="readiness-result" id="readinessResult">العب الخطة كاملة وسيب 1–2 عدة في الخزان.</div>
+</section>
+
+<div class="coach-note"><b>قاعدة البدائل:</b> اختار بديل واحد فقط يحافظ على نفس نمط الحركة، ومتغيّرش التمرين كل أسبوع. ثبّت اختيارك 4–6 أسابيع عشان تعرف تتقدم.</div>
+
+<section class="timer-box">
+  <div><b>مؤقت الراحة</b><div class="timer-display" id="timerDisplay">01:30</div></div>
+  <div class="timer-buttons"><button data-sec="60">60ث</button><button data-sec="90">90ث</button><button data-sec="120">120ث</button><button class="start" id="startTimer">ابدأ</button><button id="stopTimer">إيقاف</button></div>
+</section>
+
+<section id="workout">
+  <div class="section-title"><h2>تمرين اليوم</h2><button id="resetDone">مسح العلامات</button></div>
+  
+    <section class="day-screen" id="d1">
+      <div class="day-card">
+        <div><span>السبت</span><h2>Push A</h2><p>صدر + كتف + تراي</p></div>
+        <div class="time"><b>65–70 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>19</b><small>مجموعة عمل</small></div>
+        <div><b>45–50 د</b><small>وقت الحديد</small></div>
+        <div><b>Incline 15–20 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d1"></i></div><b data-label="d1">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d1-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Bench Press">Bench Press</strong>
+              <small>بنش برس بار</small>
+              <div class="tags">
+                <span>3×6–8</span>
+                <span>105ث راحة</span>
+                <span>صدر</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت لوح الكتف وادفع الأرض برجلك.</p></div>
+              <div><b>الغلط الشائع</b><p>فتح الكوع بزيادة أو رفع الكتف للأمام.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>2–3 مجموعات تسخين</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار السميث لو بتتمرن لوحدك، والجهاز لو كتفك محتاج ثبات أكتر.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Smith Machine Bench Press">Smith Machine Bench Press</button><button type="button" class="alt-chip" data-alt="Machine Chest Press">Machine Chest Press</button><button type="button" class="alt-chip" data-alt="Flat Dumbbell Press">Flat Dumbbell Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Bench+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Incline Dumbbell Press">Incline Dumbbell Press</strong>
+              <small>ضغط دمبل عالي</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>صدر علوي</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>زاوية البنش 30–45° والدمبل فوق أعلى الصدر.</p></div>
+              <div><b>الغلط الشائع</b><p>زاوية عالية جدًا فتحولها لكتف.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>السميث بديل ممتاز لو ثبات الدمبل بيحدّك.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Incline Smith Press">Incline Smith Press</button><button type="button" class="alt-chip" data-alt="Incline Machine Press">Incline Machine Press</button><button type="button" class="alt-chip" data-alt="Low-to-High Cable Press">Low-to-High Cable Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Incline+Dumbbell+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-3" data-quick="0">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Machine Chest Fly">Machine Chest Fly</strong>
+              <small>تفتيح صدر جهاز</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>60ث راحة</span>
+                <span>صدر</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اعصر الصدر ثانية من غير ما تخبط المقابض.</p></div>
+              <div><b>الغلط الشائع</b><p>مد الكوع للآخر وتحميل مفصل الكتف.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج غالبًا</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الكابل أفضل لو عايز مسار مريح لكتفك.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Cable Fly">Cable Fly</button><button type="button" class="alt-chip" data-alt="Pec Deck">Pec Deck</button><button type="button" class="alt-chip" data-alt="Dumbbell Fly (light)">Dumbbell Fly (light)</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Machine+Chest+Fly+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-4" data-quick="1">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Seated DB Shoulder Press">Seated DB Shoulder Press</strong>
+              <small>ضغط كتف دمبل</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>كتف</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ظهرك ثابت وانزل لمدى مريح عند الأذن.</p></div>
+              <div><b>الغلط الشائع</b><p>تقويس الظهر وتحويل الحركة لصدر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Landmine مناسب لو الضغط العمودي يضايق كتفك.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Machine Shoulder Press">Machine Shoulder Press</button><button type="button" class="alt-chip" data-alt="Smith Shoulder Press">Smith Shoulder Press</button><button type="button" class="alt-chip" data-alt="Landmine Press">Landmine Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Seated+DB+Shoulder+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-5" data-quick="1">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Cable Lateral Raise">Cable Lateral Raise</strong>
+              <small>رفرفة جانبي كابل</small>
+              <div class="tags">
+                <span>3×12–15</span>
+                <span>50ث راحة</span>
+                <span>كتف جانبي</span>
+                <span>≈ 4 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ابدأ بالكوع وارفع لحد مستوى الكتف.</p></div>
+              <div><b>الغلط الشائع</b><p>المرجحة ورفع الترابيس.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>كلهم نفس النمط؛ اختار اللي تحس فيه الكتف من غير وجع.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Dumbbell Lateral Raise">Dumbbell Lateral Raise</button><button type="button" class="alt-chip" data-alt="Lateral Raise Machine">Lateral Raise Machine</button><button type="button" class="alt-chip" data-alt="Lean-away Cable Raise">Lean-away Cable Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Cable+Lateral+Raise+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Rope Pushdown">Rope Pushdown</strong>
+              <small>تراي حبل</small>
+              <div class="tags">
+                <span>3×10–12</span>
+                <span>60ث راحة</span>
+                <span>تراي</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>الكوع ثابت وافتح الحبل تحت.</p></div>
+              <div><b>الغلط الشائع</b><p>تحريك الكتف والكوع لقدام وورا.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>ذراع واحد ممتاز لو فيه فرق بين الناحيتين.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Straight Bar Pushdown">Straight Bar Pushdown</button><button type="button" class="alt-chip" data-alt="V-Bar Pushdown">V-Bar Pushdown</button><button type="button" class="alt-chip" data-alt="Single-arm Pushdown">Single-arm Pushdown</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Rope+Pushdown+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d1-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Overhead Cable Extension">Overhead Cable Extension</strong>
+              <small>تراي فوق الرأس</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>60ث راحة</span>
+                <span>تراي طويل</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d1-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>مد الذراع كامل مع ثبات الكوع.</p></div>
+              <div><b>الغلط الشائع</b><p>تقويس الظهر أو وزن أكبر من التحكم.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الكابل غالبًا أريح للكوع من الـSkull Crusher.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Overhead Dumbbell Extension">Overhead Dumbbell Extension</button><button type="button" class="alt-chip" data-alt="EZ-Bar Skull Crusher">EZ-Bar Skull Crusher</button><button type="button" class="alt-chip" data-alt="Single-arm Overhead Cable">Single-arm Overhead Cable</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d1-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d1-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Overhead+Cable+Extension+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+    <section class="day-screen" id="d2">
+      <div class="day-card">
+        <div><span>الأحد</span><h2>Pull A</h2><p>ظهر + باي + سواعد</p></div>
+        <div class="time"><b>60–65 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>18</b><small>مجموعة عمل</small></div>
+        <div><b>45–50 د</b><small>وقت الحديد</small></div>
+        <div><b>مشي 15 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d2"></i></div><b data-label="d2">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d2-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Lat Pulldown">Lat Pulldown</strong>
+              <small>سحب عالي</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>لاتس</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ارفع صدرك واسحب بالكوع ناحية جنبك.</p></div>
+              <div><b>الغلط الشائع</b><p>السحب بالباي أو الميل للخلف بزيادة.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1–2 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>العقلة المساعدة بديل ممتاز؛ القبضة المحايدة أريح للكتف.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Assisted Pull-up">Assisted Pull-up</button><button type="button" class="alt-chip" data-alt="Neutral-grip Pulldown">Neutral-grip Pulldown</button><button type="button" class="alt-chip" data-alt="Single-arm Pulldown">Single-arm Pulldown</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Lat+Pulldown+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d2-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Chest Supported Row">Chest Supported Row</strong>
+              <small>رو مدعوم بالصدر</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>ظهر متوسط</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>الصدر ثابت واعصر لوح الكتف.</p></div>
+              <div><b>الغلط الشائع</b><p>رفع الصدر عن الوسادة وتحويلها لأسفل ظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>أي سحب أفقي مدعوم يعتبر بديل قريب.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Seated Cable Row">Seated Cable Row</button><button type="button" class="alt-chip" data-alt="Machine Row">Machine Row</button><button type="button" class="alt-chip" data-alt="Incline Dumbbell Row">Incline Dumbbell Row</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Chest+Supported+Row+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d2-3" data-quick="1">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Seated Cable Row">Seated Cable Row</strong>
+              <small>سحب أرضي</small>
+              <div class="tags">
+                <span>2×10–12</span>
+                <span>75ث راحة</span>
+                <span>ظهر</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اسحب للوسط من غير ما تتأرجح.</p></div>
+              <div><b>الغلط الشائع</b><p>تمديد الظهر بقوة بدل تحريك لوح الكتف.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار قبضة مريحة واحتفظ بنفس نمط السحب الأفقي.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="T-Bar Row (supported)">T-Bar Row (supported)</button><button type="button" class="alt-chip" data-alt="Machine Low Row">Machine Low Row</button><button type="button" class="alt-chip" data-alt="One-arm Cable Row">One-arm Cable Row</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Seated+Cable+Row+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d2-4" data-quick="1">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Face Pull">Face Pull</strong>
+              <small>فيس بول</small>
+              <div class="tags">
+                <span>3×12–15</span>
+                <span>60ث راحة</span>
+                <span>كتف خلفي</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اسحب ناحية العين والكوع عالي.</p></div>
+              <div><b>الغلط الشائع</b><p>تحويلها لرو منخفض أو شد بالباي.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Reverse Pec Deck أسهل في التثبيت.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Reverse Pec Deck">Reverse Pec Deck</button><button type="button" class="alt-chip" data-alt="Cable Rear-delt Fly">Cable Rear-delt Fly</button><button type="button" class="alt-chip" data-alt="Rear-delt Row">Rear-delt Row</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Face+Pull+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d2-5" data-quick="0">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="EZ Bar Curl">EZ Bar Curl</strong>
+              <small>باي EZ</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>60ث راحة</span>
+                <span>باي</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>الكوع ثابت والكتف للخلف.</p></div>
+              <div><b>الغلط الشائع</b><p>المرجحة ورفع الكوع للأمام.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>EZ غالبًا أريح للرسغ؛ الكابل يحافظ على الشد.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Dumbbell Curl">Dumbbell Curl</button><button type="button" class="alt-chip" data-alt="Cable Curl">Cable Curl</button><button type="button" class="alt-chip" data-alt="Preacher Curl">Preacher Curl</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=EZ+Bar+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise priority" data-exid="d2-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Reverse EZ Curl">Reverse EZ Curl</strong>
+              <small>ريفرس كيرل</small>
+              <div class="tags">
+                <span>2×10–12</span>
+                <span>60ث راحة</span>
+                <span>سواعد</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>الرسغ ثابت وقبضة فوقية.</p></div>
+              <div><b>الغلط الشائع</b><p>ثني الرسغ بدل الكوع.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>وزن خفيف أول مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الهامر أقل تحديدًا للباسطات لكنه ممتاز لسماكة الساعد.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Reverse Cable Curl">Reverse Cable Curl</button><button type="button" class="alt-chip" data-alt="Zottman Curl">Zottman Curl</button><button type="button" class="alt-chip" data-alt="Hammer Curl">Hammer Curl</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Reverse+EZ+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise priority" data-exid="d2-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Dead Hang">Dead Hang</strong>
+              <small>تعليق على العقلة</small>
+              <div class="tags">
+                <span>2×20–40ث</span>
+                <span>50ث راحة</span>
+                <span>قبضة</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d2-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>قبضة قوية وكتف مستقر.</p></div>
+              <div><b>الغلط الشائع</b><p>الاستمرار مع ألم كتف أو تنميل.</p></div>
+              <div><b>المجهود</b><p>اترك وقت مضبوط عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Dumbbell Hold بديل لو مفيش عقلة.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Plate Pinch Hold">Plate Pinch Hold</button><button type="button" class="alt-chip" data-alt="Heavy Dumbbell Hold">Heavy Dumbbell Hold</button><button type="button" class="alt-chip" data-alt="Towel Hang">Towel Hang</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d2-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d2-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Dead+Hang+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+    <section class="day-screen" id="d3">
+      <div class="day-card">
+        <div><span>الإثنين</span><h2>Legs A</h2><p>رجل كاملة + بطن</p></div>
+        <div class="time"><b>70–75 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>20</b><small>مجموعة عمل</small></div>
+        <div><b>55–60 د</b><small>وقت الحديد</small></div>
+        <div><b>مشي خفيف 10 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d3"></i></div><b data-label="d3">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d3-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Barbell Squat">Barbell Squat</strong>
+              <small>سكوات بار</small>
+              <div class="tags">
+                <span>3×6–8</span>
+                <span>120ث راحة</span>
+                <span>كواد/جلوت</span>
+                <span>≈ 8 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>شد البطن والركبة في اتجاه القدم.</p></div>
+              <div><b>الغلط الشائع</b><p>نزول أعمق من قدرتك مع فقدان ثبات الظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–3 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>3 مجموعات تصاعدية</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الهاك والسميث بدائل ممتازة للتضخم وأسهل في الثبات.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Hack Squat">Hack Squat</button><button type="button" class="alt-chip" data-alt="Smith Squat">Smith Squat</button><button type="button" class="alt-chip" data-alt="Pendulum Squat">Pendulum Squat</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Barbell+Squat+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Romanian Deadlift">Romanian Deadlift</strong>
+              <small>رومانيان ديدليفت</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>120ث راحة</span>
+                <span>هامسترنج</span>
+                <span>≈ 8 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>رجع الحوض وخلي البار قريب من الرجل.</p></div>
+              <div><b>الغلط الشائع</b><p>تحويلها لسكوات أو تدوير الظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1–2 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>السميث يساعدك تركز في الخلفية من غير توازن زائد.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Dumbbell RDL">Dumbbell RDL</button><button type="button" class="alt-chip" data-alt="Smith RDL">Smith RDL</button><button type="button" class="alt-chip" data-alt="45° Back Extension (glute bias)">45° Back Extension (glute bias)</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Romanian+Deadlift+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-3" data-quick="1">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Leg Press">Leg Press</strong>
+              <small>ليج برس</small>
+              <div class="tags">
+                <span>3×10–12</span>
+                <span>90ث راحة</span>
+                <span>كواد</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>انزل لمدى يحافظ على الحوض ثابت.</p></div>
+              <div><b>الغلط الشائع</b><p>قفل الركبة أو رفع أسفل الظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Belt Squat يقلل تحميل الظهر لو موجود.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Hack Squat">Hack Squat</button><button type="button" class="alt-chip" data-alt="Belt Squat">Belt Squat</button><button type="button" class="alt-chip" data-alt="Smith Squat">Smith Squat</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Leg+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-4" data-quick="1">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Seated Leg Curl">Seated Leg Curl</strong>
+              <small>خلفية جالس</small>
+              <div class="tags">
+                <span>3×10–15</span>
+                <span>70ث راحة</span>
+                <span>هامسترنج</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت الحوض واعصر الخلفية.</p></div>
+              <div><b>الغلط الشائع</b><p>رفع الحوض أو سرعة الرجوع.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الجالس ممتاز في وضع التمدد؛ النايم بديل مقبول.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Lying Leg Curl">Lying Leg Curl</button><button type="button" class="alt-chip" data-alt="Standing Leg Curl">Standing Leg Curl</button><button type="button" class="alt-chip" data-alt="Nordic Curl (assisted)">Nordic Curl (assisted)</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Seated+Leg+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-5" data-quick="0">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Leg Extension">Leg Extension</strong>
+              <small>أمامية رجل</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>60ث راحة</span>
+                <span>كواد</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اعصر فوق وتحكم في النزول.</p></div>
+              <div><b>الغلط الشائع</b><p>الحدف أو وزن يسبب ألم ركبة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>لو الجهاز مش موجود، Spanish Squat خيار ألطف.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Sissy Squat (assisted)">Sissy Squat (assisted)</button><button type="button" class="alt-chip" data-alt="Reverse Nordic">Reverse Nordic</button><button type="button" class="alt-chip" data-alt="Spanish Squat">Spanish Squat</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Leg+Extension+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Standing Calf Raise">Standing Calf Raise</strong>
+              <small>سمانة واقف</small>
+              <div class="tags">
+                <span>3×12–15</span>
+                <span>55ث راحة</span>
+                <span>سمانة</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>مدى كامل ووقفة في أسفل وأعلى الحركة.</p></div>
+              <div><b>الغلط الشائع</b><p>النط وعدات سريعة قصيرة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>أي حركة ركبتها شبه مفرودة تستهدف الجاستروكنيميوس.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Leg Press Calf Raise">Leg Press Calf Raise</button><button type="button" class="alt-chip" data-alt="Smith Calf Raise">Smith Calf Raise</button><button type="button" class="alt-chip" data-alt="Donkey Calf Raise">Donkey Calf Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Standing+Calf+Raise+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d3-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Cable Crunch">Cable Crunch</strong>
+              <small>كرنش كابل</small>
+              <div class="tags">
+                <span>3×12–15</span>
+                <span>50ث راحة</span>
+                <span>بطن</span>
+                <span>≈ 4 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d3-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>قرب القفص الصدري من الحوض.</p></div>
+              <div><b>الغلط الشائع</b><p>تحريك الحوض فقط من غير ثني الجذع.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>المهم يكون كرنش محمل قابل للتدرج.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Machine Crunch">Machine Crunch</button><button type="button" class="alt-chip" data-alt="Weighted Decline Crunch">Weighted Decline Crunch</button><button type="button" class="alt-chip" data-alt="Kneeling Band Crunch">Kneeling Band Crunch</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d3-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d3-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Cable+Crunch+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+    <section class="day-screen" id="d4">
+      <div class="day-card">
+        <div><span>الأربعاء</span><h2>Push B</h2><p>صدر علوي + كتف</p></div>
+        <div class="time"><b>60–65 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>17</b><small>مجموعة عمل</small></div>
+        <div><b>40–45 د</b><small>وقت الحديد</small></div>
+        <div><b>Incline 15–20 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d4"></i></div><b data-label="d4">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d4-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Incline Smith Press">Incline Smith Press</strong>
+              <small>ضغط عالي سميث</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>صدر علوي</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت لوح الكتف وانزل لأعلى الصدر.</p></div>
+              <div><b>الغلط الشائع</b><p>البنش عالي جدًا أو البار ناحية الرقبة.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>2 مجموعة تصاعدية</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار اللي يسمح لك بالتدرج من غير وجع كتف.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Incline Dumbbell Press">Incline Dumbbell Press</button><button type="button" class="alt-chip" data-alt="Incline Machine Press">Incline Machine Press</button><button type="button" class="alt-chip" data-alt="Incline Barbell Press">Incline Barbell Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Incline+Smith+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Flat Dumbbell Press">Flat Dumbbell Press</strong>
+              <small>ضغط دمبل مستوي</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>صدر</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>تحكم في النزول وادفع الدمبل للداخل قليلًا.</p></div>
+              <div><b>الغلط الشائع</b><p>إنزال الدمبل أعمق من مرونة كتفك.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الجهاز مناسب في الأيام اللي محتاج فيها ثبات أكتر.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Machine Chest Press">Machine Chest Press</button><button type="button" class="alt-chip" data-alt="Bench Press">Bench Press</button><button type="button" class="alt-chip" data-alt="Smith Bench Press">Smith Bench Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Flat+Dumbbell+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-3" data-quick="0">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Low-to-High Cable Fly">Low-to-High Cable Fly</strong>
+              <small>تفتيح من تحت لفوق</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>60ث راحة</span>
+                <span>صدر علوي</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اجمع الذراع ناحية أعلى الصدر.</p></div>
+              <div><b>الغلط الشائع</b><p>تحويل الحركة لرفع كتف أمامي.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار المسار اللي تشعر فيه الصدر لا الكتف.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Incline Cable Fly">Incline Cable Fly</button><button type="button" class="alt-chip" data-alt="Incline Pec Deck">Incline Pec Deck</button><button type="button" class="alt-chip" data-alt="Incline Dumbbell Fly (light)">Incline Dumbbell Fly (light)</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Low-to-High+Cable+Fly+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-4" data-quick="1">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Machine Shoulder Press">Machine Shoulder Press</strong>
+              <small>ضغط كتف جهاز</small>
+              <div class="tags">
+                <span>2×8–10</span>
+                <span>90ث راحة</span>
+                <span>كتف</span>
+                <span>≈ 4 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>مدى مريح وظهر ثابت.</p></div>
+              <div><b>الغلط الشائع</b><p>قفل الكوع بعنف أو تقويس الظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Landmine أفضل لو الكتف حساس للضغط العمودي.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Seated Dumbbell Press">Seated Dumbbell Press</button><button type="button" class="alt-chip" data-alt="Smith Shoulder Press">Smith Shoulder Press</button><button type="button" class="alt-chip" data-alt="Landmine Press">Landmine Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Machine+Shoulder+Press+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-5" data-quick="1">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Dumbbell Lateral Raise">Dumbbell Lateral Raise</strong>
+              <small>رفرفة جانبي دمبل</small>
+              <div class="tags">
+                <span>3×12–20</span>
+                <span>50ث راحة</span>
+                <span>كتف جانبي</span>
+                <span>≈ 4 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ارفع بالكوع وبمدى متحكم.</p></div>
+              <div><b>الغلط الشائع</b><p>وزن كبير ومرجحة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الكابل يدي شد أفضل في أول الحركة.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Cable Lateral Raise">Cable Lateral Raise</button><button type="button" class="alt-chip" data-alt="Lateral Raise Machine">Lateral Raise Machine</button><button type="button" class="alt-chip" data-alt="Lean-away Lateral Raise">Lean-away Lateral Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Dumbbell+Lateral+Raise+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Assisted Dips">Assisted Dips</strong>
+              <small>ديبس مساعد</small>
+              <div class="tags">
+                <span>2×8–12</span>
+                <span>75ث راحة</span>
+                <span>صدر/تراي</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>نزول لمدى مريح للكتف.</p></div>
+              <div><b>الغلط الشائع</b><p>نزول عميق مع كتف متقدم.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>لو الديبس يضايق كتفك استبدله فورًا.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Decline Machine Press">Decline Machine Press</button><button type="button" class="alt-chip" data-alt="Close-grip Bench Press">Close-grip Bench Press</button><button type="button" class="alt-chip" data-alt="Chest Press">Chest Press</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Assisted+Dips+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d4-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Single-arm Pushdown">Single-arm Pushdown</strong>
+              <small>تراي ذراع واحد</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>50ث راحة</span>
+                <span>تراي</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d4-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>الكوع ثابت ومد كامل.</p></div>
+              <div><b>الغلط الشائع</b><p>لف الجسم مع كل عدة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Cross-body خيار ممتاز لو وضع الكوع مريح.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Rope Pushdown">Rope Pushdown</button><button type="button" class="alt-chip" data-alt="Cross-body Cable Extension">Cross-body Cable Extension</button><button type="button" class="alt-chip" data-alt="Straight Bar Pushdown">Straight Bar Pushdown</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d4-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d4-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Single-arm+Pushdown+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+    <section class="day-screen" id="d5">
+      <div class="day-card">
+        <div><span>الخميس</span><h2>Pull B</h2><p>عرض وسماكة الظهر + سواعد</p></div>
+        <div class="time"><b>70–75 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>20</b><small>مجموعة عمل</small></div>
+        <div><b>55–60 د</b><small>وقت الحديد</small></div>
+        <div><b>مشي 15 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d5"></i></div><b data-label="d5">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d5-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Assisted Pull-up">Assisted Pull-up</strong>
+              <small>عقلة مساعدة</small>
+              <div class="tags">
+                <span>3×6–10</span>
+                <span>105ث راحة</span>
+                <span>لاتس</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ابدأ بسحب لوح الكتف ثم الكوع.</p></div>
+              <div><b>الغلط الشائع</b><p>نصف مدى أو ركل الرجل.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>السحب العالي مطابق لنمط الحركة وقابل للتحكم.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Lat Pulldown">Lat Pulldown</button><button type="button" class="alt-chip" data-alt="Band-assisted Pull-up">Band-assisted Pull-up</button><button type="button" class="alt-chip" data-alt="Neutral-grip Pull-up">Neutral-grip Pull-up</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Assisted+Pull-up+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d5-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="T-Bar Row">T-Bar Row</strong>
+              <small>تي بار رو</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>90ث راحة</span>
+                <span>ظهر</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت الجذع واسحب لأسفل الصدر.</p></div>
+              <div><b>الغلط الشائع</b><p>تحويلها لهز كامل بالجسم.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1–2 مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار النسخة المدعومة لو أسفل ظهرك بيتعب.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Chest Supported Row">Chest Supported Row</button><button type="button" class="alt-chip" data-alt="Machine Row">Machine Row</button><button type="button" class="alt-chip" data-alt="Barbell Row">Barbell Row</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=T-Bar+Row+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d5-3" data-quick="1">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Neutral-grip Pulldown">Neutral-grip Pulldown</strong>
+              <small>سحب محايد</small>
+              <div class="tags">
+                <span>2×10–12</span>
+                <span>75ث راحة</span>
+                <span>لاتس</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اسحب ناحية أعلى الصدر.</p></div>
+              <div><b>الغلط الشائع</b><p>القبضة الضيقة جدًا والميل المبالغ.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>كلها سحب رأسي مع تركيز لاتس.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Close-grip Pulldown">Close-grip Pulldown</button><button type="button" class="alt-chip" data-alt="Single-arm Pulldown">Single-arm Pulldown</button><button type="button" class="alt-chip" data-alt="Assisted Chin-up">Assisted Chin-up</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Neutral-grip+Pulldown+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d5-4" data-quick="0">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Straight-arm Pulldown">Straight-arm Pulldown</strong>
+              <small>سحب ذراع مستقيم</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>60ث راحة</span>
+                <span>لاتس</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت الكوع واسحب الذراع للحوض.</p></div>
+              <div><b>الغلط الشائع</b><p>تحويلها لتراي Pushdown.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Machine Pullover أفضل بديل لو موجود.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Dumbbell Pullover">Dumbbell Pullover</button><button type="button" class="alt-chip" data-alt="Machine Pullover">Machine Pullover</button><button type="button" class="alt-chip" data-alt="Cable Pullover">Cable Pullover</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Straight-arm+Pulldown+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d5-5" data-quick="1">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Reverse Pec Deck">Reverse Pec Deck</strong>
+              <small>كتف خلفي جهاز</small>
+              <div class="tags">
+                <span>3×12–15</span>
+                <span>60ث راحة</span>
+                <span>كتف خلفي</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>افتح الذراع من الكتف لا اليد.</p></div>
+              <div><b>الغلط الشائع</b><p>ضم لوح الكتف بقوة وتحويلها لظهر.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الفيس بول يضيف دوران خارجي؛ الجهاز أسهل للعزل.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Face Pull">Face Pull</button><button type="button" class="alt-chip" data-alt="Cable Rear-delt Fly">Cable Rear-delt Fly</button><button type="button" class="alt-chip" data-alt="Bent-over Rear-delt Raise">Bent-over Rear-delt Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Reverse+Pec+Deck+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d5-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Incline Dumbbell Curl">Incline Dumbbell Curl</strong>
+              <small>باي دمبل عالي</small>
+              <div class="tags">
+                <span>3×10–12</span>
+                <span>60ث راحة</span>
+                <span>باي</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>سيب الذراع خلف الجسم ومد كامل.</p></div>
+              <div><b>الغلط الشائع</b><p>رفع الكوع للأمام في آخر الحركة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Bayesian Curl قريب جدًا في وضع التمدد.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Bayesian Cable Curl">Bayesian Cable Curl</button><button type="button" class="alt-chip" data-alt="Preacher Curl">Preacher Curl</button><button type="button" class="alt-chip" data-alt="Alternating Dumbbell Curl">Alternating Dumbbell Curl</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Incline+Dumbbell+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise priority" data-exid="d5-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Wrist Curl">Wrist Curl</strong>
+              <small>رسغ للداخل</small>
+              <div class="tags">
+                <span>2×12–15</span>
+                <span>45ث راحة</span>
+                <span>سواعد</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>حرك الرسغ فقط بمدى كامل.</p></div>
+              <div><b>الغلط الشائع</b><p>استخدام الكوع أو عدات سريعة.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>وزن خفيف</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الكابل يحافظ على شد ثابت.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Cable Wrist Curl">Cable Wrist Curl</button><button type="button" class="alt-chip" data-alt="Dumbbell Wrist Curl">Dumbbell Wrist Curl</button><button type="button" class="alt-chip" data-alt="Behind-back Wrist Curl">Behind-back Wrist Curl</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Wrist+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise priority" data-exid="d5-8" data-quick="0">
+          <div class="row-main">
+            <div class="number">8</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Reverse Wrist Curl">Reverse Wrist Curl</strong>
+              <small>رسغ عكسي</small>
+              <div class="tags">
+                <span>2×15–20</span>
+                <span>45ث راحة</span>
+                <span>سواعد</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d5-8" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>وزن خفيف ورفع ظهر اليد.</p></div>
+              <div><b>الغلط الشائع</b><p>وزن ثقيل يضغط على الرسغ.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>وزن خفيف</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Wrist Roller بديل ممتاز لكن قلل الحجم.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Cable Reverse Wrist Curl">Cable Reverse Wrist Curl</button><button type="button" class="alt-chip" data-alt="Dumbbell Reverse Wrist Curl">Dumbbell Reverse Wrist Curl</button><button type="button" class="alt-chip" data-alt="Wrist Roller">Wrist Roller</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d5-8">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d5-8">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Reverse+Wrist+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+    <section class="day-screen" id="d6">
+      <div class="day-card">
+        <div><span>الجمعة</span><h2>Legs B</h2><p>رجل + بطن + قبضة</p></div>
+        <div class="time"><b>60–70 د</b><small>إجمالي اليوم</small></div>
+      </div>
+      <div class="day-stats">
+        <div><b>20</b><small>مجموعة عمل</small></div>
+        <div><b>50–55 د</b><small>وقت الحديد</small></div>
+        <div><b>اختياري 10 د</b><small>الكارديو</small></div>
+      </div>
+      <div class="progress"><span>إنجاز اليوم</span><div><i data-bar="d6"></i></div><b data-label="d6">0%</b></div>
+      <div class="exercise-list">
+        <article class="exercise" data-exid="d6-1" data-quick="1">
+          <div class="row-main">
+            <div class="number">1</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Hack / Smith Squat">Hack / Smith Squat</strong>
+              <small>هاك أو سميث سكوات</small>
+              <div class="tags">
+                <span>3×8–10</span>
+                <span>120ث راحة</span>
+                <span>كواد</span>
+                <span>≈ 8 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-1" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>انزل بتحكم وحافظ على القدم ثابتة.</p></div>
+              <div><b>الغلط الشائع</b><p>قفل الركبة أو تقليل المدى عشان الوزن.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>2–3 مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>اختار جهاز ثابت يسمح لك تقرب من الفشل بأمان.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Leg Press">Leg Press</button><button type="button" class="alt-chip" data-alt="Pendulum Squat">Pendulum Squat</button><button type="button" class="alt-chip" data-alt="Belt Squat">Belt Squat</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-1">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-1">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Hack+/+Smith+Squat+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d6-2" data-quick="1">
+          <div class="row-main">
+            <div class="number">2</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Hip Thrust">Hip Thrust</strong>
+              <small>هيب ثرست</small>
+              <div class="tags">
+                <span>3×8–12</span>
+                <span>90ث راحة</span>
+                <span>جلوت</span>
+                <span>≈ 7 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-2" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>اقفل الحوض واعصر الجلوت فوق.</p></div>
+              <div><b>الغلط الشائع</b><p>تقويس الظهر بدل حركة الحوض.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>1 مجموعة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>السميث أسهل في الضبط والتدرج.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Glute Bridge">Glute Bridge</button><button type="button" class="alt-chip" data-alt="Smith Hip Thrust">Smith Hip Thrust</button><button type="button" class="alt-chip" data-alt="Cable Pull-through">Cable Pull-through</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-2">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-2">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Hip+Thrust+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d6-3" data-quick="1">
+          <div class="row-main">
+            <div class="number">3</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Walking Lunges">Walking Lunges</strong>
+              <small>لانجز مشي</small>
+              <div class="tags">
+                <span>2×10/رجل</span>
+                <span>75ث راحة</span>
+                <span>رجل</span>
+                <span>≈ 3 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-3" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>خطوة ثابتة وجذع متزن.</p></div>
+              <div><b>الغلط الشائع</b><p>خطوة قصيرة جدًا أو انهيار الركبة للداخل.</p></div>
+              <div><b>المجهود</b><p>اترك 1–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Reverse Lunge غالبًا أهدأ على الركبة.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Bulgarian Split Squat">Bulgarian Split Squat</button><button type="button" class="alt-chip" data-alt="Reverse Lunge">Reverse Lunge</button><button type="button" class="alt-chip" data-alt="Smith Split Squat">Smith Split Squat</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-3">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-3">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Walking+Lunges+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d6-4" data-quick="1">
+          <div class="row-main">
+            <div class="number">4</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Lying Leg Curl">Lying Leg Curl</strong>
+              <small>خلفية نايم</small>
+              <div class="tags">
+                <span>3×10–12</span>
+                <span>70ث راحة</span>
+                <span>هامسترنج</span>
+                <span>≈ 6 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-4" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>ثبت الحوض واعصر الخلفية.</p></div>
+              <div><b>الغلط الشائع</b><p>رفع الحوض وحدف الوزن.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الجالس قد يكون أفضل للتمدد، والنايم ممتاز للتنوع.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Seated Leg Curl">Seated Leg Curl</button><button type="button" class="alt-chip" data-alt="Standing Leg Curl">Standing Leg Curl</button><button type="button" class="alt-chip" data-alt="Nordic Curl (assisted)">Nordic Curl (assisted)</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-4">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-4">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Lying+Leg+Curl+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d6-5" data-quick="0">
+          <div class="row-main">
+            <div class="number">5</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Seated Calf Raise">Seated Calf Raise</strong>
+              <small>سمانة جالس</small>
+              <div class="tags">
+                <span>3×12–20</span>
+                <span>55ث راحة</span>
+                <span>سمانة</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-5" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>مدى كامل ووقفة في القاع.</p></div>
+              <div><b>الغلط الشائع</b><p>النط وعدات قصيرة.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الركبة المثنية تركز أكثر على Soleus.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Donkey Calf Raise">Donkey Calf Raise</button><button type="button" class="alt-chip" data-alt="Bent-knee Calf Raise">Bent-knee Calf Raise</button><button type="button" class="alt-chip" data-alt="Seated Smith Calf Raise">Seated Smith Calf Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-5">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-5">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Seated+Calf+Raise+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise" data-exid="d6-6" data-quick="0">
+          <div class="row-main">
+            <div class="number">6</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Hanging Leg Raise">Hanging Leg Raise</strong>
+              <small>رفع رجل معلق</small>
+              <div class="tags">
+                <span>3×8–15</span>
+                <span>60ث راحة</span>
+                <span>بطن</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-6" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>لف الحوض لفوق بدل رفع الرجل فقط.</p></div>
+              <div><b>الغلط الشائع</b><p>التأرجح السريع.</p></div>
+              <div><b>المجهود</b><p>اترك 0–2 عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>لا يحتاج</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>Reverse Crunch أفضل لو القبضة تعبت.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Captain&#x27;s Chair Knee Raise">Captain&#x27;s Chair Knee Raise</button><button type="button" class="alt-chip" data-alt="Reverse Crunch">Reverse Crunch</button><button type="button" class="alt-chip" data-alt="Lying Leg Raise">Lying Leg Raise</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-6">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-6">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Hanging+Leg+Raise+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article>
+        <article class="exercise priority" data-exid="d6-7" data-quick="0">
+          <div class="row-main">
+            <div class="number">7</div>
+            <div class="names">
+              <strong class="exercise-name" data-original="Farmer&#x27;s Carry">Farmer&#x27;s Carry</strong>
+              <small>مشي المزارع</small>
+              <div class="tags">
+                <span>3×30–45ث</span>
+                <span>60ث راحة</span>
+                <span>قبضة/سواعد</span>
+                <span>≈ 5 د</span>
+              </div>
+            </div>
+            <div class="row-actions">
+              <input type="checkbox" data-save="done-d6-7" aria-label="تم">
+              <button class="details-btn" type="button">تفاصيل</button>
+            </div>
+          </div>
+          <div class="details">
+            <div class="coach-grid">
+              <div><b>أهم توجيه</b><p>جسم طويل وقبضة قوية وخطوات قصيرة.</p></div>
+              <div><b>الغلط الشائع</b><p>ميل الجسم أو اختيار وزن يمنع المشي المتزن.</p></div>
+              <div><b>المجهود</b><p>اترك وقت مضبوط عدة في الخزان.</p></div>
+              <div><b>التسخين</b><p>مجموعة خفيفة</p></div>
+            </div>
+            <div class="alternatives">
+              <b>بدائل قريبة لنفس نمط الحركة</b>
+              <p>الثبات بالدمبل بديل لو مفيش مساحة للمشي.</p>
+              <div class="alt-list"><button type="button" class="alt-chip" data-alt="Heavy Dumbbell Hold">Heavy Dumbbell Hold</button><button type="button" class="alt-chip" data-alt="Trap-bar Carry">Trap-bar Carry</button><button type="button" class="alt-chip" data-alt="Plate Pinch Carry">Plate Pinch Carry</button></div>
+              <button type="button" class="restore">رجوع للتمرين الأصلي</button>
+            </div>
+            <div class="logging">
+              <input inputmode="decimal" placeholder="الوزن" data-log="weight-d6-7">
+              <input inputmode="numeric" placeholder="أفضل عدات" data-log="reps-d6-7">
+              <a class="video-link" href="https://www.youtube.com/results?search_query=Farmer's+Carry+proper+form" target="_blank" rel="noopener">فيديو التكنيك</a>
+            </div>
+          </div>
+        </article></div>
+    </section>
+</section>
+
+<section id="guide">
+  <div class="section-title"><h2>اعمل إيه عمليًا؟</h2></div>
+  <div class="info-grid">
+    <article class="info-card"><h3>التدرج الصحيح</h3><ul><li>لو المطلوب 8–10: لما تعمل 10 في كل المجموعات زوّد أقل وزن.</li><li>لو التكنيك اتكسر، متحسبش العدة.</li><li>سجّل الوزن والعدات داخل تفاصيل التمرين.</li></ul></article>
+    <article class="info-card"><h3>تغيير التمرين</h3><ul><li>بدّل لو الجهاز مش موجود أو الحركة بتسبب ألم مفصلي.</li><li>الحرق العضلي طبيعي؛ الألم الحاد مش طبيعي.</li><li>متجمعش التمرين الأصلي وبديله في نفس اليوم.</li></ul></article>
+    <article class="info-card"><h3>السواعد</h3><ul><li>الأحد والخميس والجمعة فقط.</li><li>السواعد آخر التمرين عشان القبضة متضعفش الظهر.</li><li>لو ألم الرسغ ظهر، قلل العزل وخليك على حمل/تعليق.</li></ul></article>
+    <article class="info-card"><h3>لو فاتك يوم</h3><ul><li>كمل اليوم التالي في التسلسل، متحاولش تجمع يومين.</li><li>لو التزامك أقل من 5 أيام، استخدم وضع 35 دقيقة بدل الغياب.</li><li>كل 6–8 أسابيع اعمل أسبوع أخف لو الأداء واقع.</li></ul></article>
+  </div>
+</section>
+</main>
+
+<nav class="bottom"><a href="#home">الرئيسية</a><a href="#workout">التمرين</a><a href="#guide">الإرشادات</a><a href="#timerDisplay">المؤقت</a></nav>
+
+<script>
+const schedule=[{"id": "d1", "weekday": 6}, {"id": "d2", "weekday": 0}, {"id": "d3", "weekday": 1}, {"id": "d4", "weekday": 3}, {"id": "d5", "weekday": 4}, {"id": "d6", "weekday": 5}];
+const tabs=[...document.querySelectorAll('.tab')], screens=[...document.querySelectorAll('.day-screen')];
+
+function showDay(id){
+  screens.forEach(x=>x.classList.toggle('active',x.id===id));
+  tabs.forEach(x=>x.classList.toggle('active',x.dataset.day===id));
+  localStorage.setItem('v6_day',id);
+}
+tabs.forEach(x=>x.addEventListener('click',()=>showDay(x.dataset.day)));
+const auto=schedule.find(x=>x.weekday===new Date().getDay());
+showDay(localStorage.getItem('v6_day')||(auto?auto.id:'d1'));
+
+function updateDay(id){
+  const s=document.getElementById(id);
+  const checks=[...s.querySelectorAll('.row-actions input[type=checkbox]')];
+  const pct=checks.length?Math.round(checks.filter(x=>x.checked).length/checks.length*100):0;
+  s.querySelector('[data-bar="'+id+'"]').style.width=pct+'%';
+  s.querySelector('[data-label="'+id+'"]').textContent=pct+'%';
+}
+
+document.querySelectorAll('[data-save]').forEach(x=>{
+  const k='v6_'+x.dataset.save;
+  x.checked=localStorage.getItem(k)==='true';
+  x.addEventListener('change',()=>{localStorage.setItem(k,x.checked);const s=x.closest('.day-screen');if(s)updateDay(s.id);});
+});
+schedule.forEach(x=>updateDay(x.id));
+
+document.querySelectorAll('[data-log]').forEach(x=>{
+  const k='v6log_'+x.dataset.log;
+  x.value=localStorage.getItem(k)||'';
+  x.addEventListener('input',()=>localStorage.setItem(k,x.value));
+});
+
+document.querySelectorAll('.details-btn').forEach(b=>b.addEventListener('click',()=>{
+  const card=b.closest('.exercise');
+  card.classList.toggle('open');
+  b.textContent=card.classList.contains('open')?'إغلاق':'تفاصيل';
+}));
+
+document.querySelectorAll('.exercise').forEach(card=>{
+  const name=card.querySelector('.exercise-name');
+  const link=card.querySelector('.video-link');
+  const key='v6choice_'+card.dataset.exid;
+  const saved=localStorage.getItem(key);
+  if(saved){name.textContent=saved;link.href='https://www.youtube.com/results?search_query='+encodeURIComponent(saved+' proper form');}
+  card.querySelectorAll('.alt-chip').forEach(chip=>chip.addEventListener('click',()=>{
+    name.textContent=chip.dataset.alt;
+    localStorage.setItem(key,chip.dataset.alt);
+    link.href='https://www.youtube.com/results?search_query='+encodeURIComponent(chip.dataset.alt+' proper form');
+  }));
+  card.querySelector('.restore').addEventListener('click',()=>{
+    const original=name.dataset.original;
+    name.textContent=original;localStorage.removeItem(key);
+    link.href='https://www.youtube.com/results?search_query='+encodeURIComponent(original+' proper form');
+  });
+});
+
+function setMode(quick){
+  document.querySelectorAll('.exercise').forEach(x=>x.classList.toggle('hidden-quick',quick&&x.dataset.quick!=='1'));
+  document.getElementById('quickMode').classList.toggle('active',quick);
+  document.getElementById('fullMode').classList.toggle('active',!quick);
+  localStorage.setItem('v6_quick',quick?'1':'0');
+}
+document.getElementById('quickMode').addEventListener('click',()=>setMode(true));
+document.getElementById('fullMode').addEventListener('click',()=>setMode(false));
+setMode(localStorage.getItem('v6_quick')==='1');
+
+document.querySelectorAll('[data-ready]').forEach(x=>x.addEventListener('change',()=>{
+  const n=[...document.querySelectorAll('[data-ready]')].filter(x=>x.checked).length;
+  const out=document.getElementById('readinessResult');
+  if(n===0){out.textContent='العب الخطة كاملة وسيب 1–2 عدة في الخزان.';out.style.background='#ecfdf5';out.style.color='#166534';}
+  else if(n===1){out.textContent='استخدم وضع 35 دقيقة أو قلل مجموعة من تمارين العزل.';out.style.background='#fffbeb';out.style.color='#92400e';}
+  else{out.textContent='اعمل مشي خفيف أو راحة. الألم المفصلي سبب كافٍ لإيقاف الحركة المؤلمة.';out.style.background='#fef2f2';out.style.color='#991b1b';}
+}));
+
+document.getElementById('resetDone').addEventListener('click',()=>{
+  document.querySelectorAll('.row-actions input[type=checkbox]').forEach(x=>{x.checked=false;localStorage.setItem('v6_'+x.dataset.save,'false')});
+  schedule.forEach(x=>updateDay(x.id));
+});
+
+let base=90,left=90,handle=null;const display=document.getElementById('timerDisplay');
+function render(){display.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+document.querySelectorAll('[data-sec]').forEach(b=>b.addEventListener('click',()=>{base=Number(b.dataset.sec);left=base;clearInterval(handle);handle=null;render();}));
+document.getElementById('startTimer').addEventListener('click',()=>{if(handle)return;handle=setInterval(()=>{left--;render();if(left<=0){clearInterval(handle);handle=null;if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('ابدأ المجموعة');left=base;render();}},1000);});
+document.getElementById('stopTimer').addEventListener('click',()=>{clearInterval(handle);handle=null;left=base;render();});
+render();
+</script>
+</body></html>
